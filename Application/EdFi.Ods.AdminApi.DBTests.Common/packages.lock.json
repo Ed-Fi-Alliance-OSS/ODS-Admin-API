@@ -527,7 +527,7 @@
           "NJsonSchema": "[11.6.2, )",
           "Npgsql": "[10.0.4, )",
           "OpenIddict.EntityFrameworkCore": "[7.9.0, )",
-          "Quartz": "[4.7.3, )",
+          "Quartz": "[4.8.1, )",
           "Swashbuckle.AspNetCore": "[11.0.1, )",
           "Swashbuckle.AspNetCore.Annotations": "[11.0.1, )",
           "System.Security.Cryptography.Pkcs": "[10.0.15, )",
@@ -765,9 +765,9 @@
       },
       "Quartz": {
         "type": "CentralTransitive",
-        "requested": "[4.7.3, )",
-        "resolved": "4.7.3",
-        "contentHash": "/eX2Xo6eJAfupXGRjmcCy5Jpn/6NOBXDuUKTK2tY228yQ23tYUv0eeejwEbNlyxEJITIv1ajddTmYib+mMBxmQ==",
+        "requested": "[4.8.1, )",
+        "resolved": "4.8.1",
+        "contentHash": "i0s9pxAAQ8FN2LO+JEGQg6DMdAlJ6zOVQ8zPs/xDHAX/zXJLK+WmybQuEab3Lkzv0VcOwPcWwbwNagwt/g1ghA==",
         "dependencies": {
           "Microsoft.Extensions.Configuration.Binder": "10.0.0",
           "Microsoft.Extensions.DependencyInjection": "10.0.0",
