@@ -17,10 +17,6 @@ on:
       - "Docker/**"
   workflow_dispatch:
 
-env:
-  DOCKER_USERNAME: ${{ vars.DOCKER_USERNAME }}
-  DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}
-
 permissions: read-all
 
 # DEVOPS-165: a new push to a pull request cancels its older run. Other events get a group of
@@ -73,11 +69,12 @@ jobs:
           dockerfile: ${{ matrix.dockerfile.path }}
           failure-threshold: error
 
+      # Read-only token: this job only pulls (dhi.io needs a login) and runs Scout.
       - name: Log in to Docker Hub
         uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
         with:
-          username: ${{ env.DOCKER_USERNAME }}
-          password: ${{ env.DOCKER_HUB_TOKEN }}
+          username: ${{ vars.DOCKER_SCOUT_USERNAME }}
+          password: ${{ secrets.DOCKER_SCOUT_TOKEN }}
 
       - name: Build
         run: |
