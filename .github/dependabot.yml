@@ -101,11 +101,12 @@ updates:
         patterns:
           - "*"
 
-# dhi.io requires a login. The two values are Dependabot secrets (Settings, Secrets and
-# variables, Dependabot), separate from the Actions secrets of the same name.
+# dhi.io requires a login. DOCKER_SCOUT_TOKEN is a Dependabot secret (Settings, Secrets and
+# variables, Dependabot), a separate store from the Actions secrets; the username is the
+# Docker Hub account that token belongs to, the same one the Scout steps use.
 registries:
   dhi:
     type: docker-registry
     url: https://dhi.io
-    username: ${{ secrets.DOCKER_USERNAME }}
-    password: ${{ secrets.DOCKER_HUB_TOKEN }}
+    username: edfi
+    password: ${{ secrets.DOCKER_SCOUT_TOKEN }}
