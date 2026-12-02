@@ -61,9 +61,9 @@
       },
       "Npgsql": {
         "type": "Direct",
-        "requested": "[10.0.3, )",
-        "resolved": "10.0.3",
-        "contentHash": "7nb5YzXuvWWJxB0J8DiyL3we+X4FOctZrt0fIBnucOIaIevFEEwGQVZKtiu9olXdlNAK1eNgqSral6r/jlhI4w==",
+        "requested": "[10.0.4, )",
+        "resolved": "10.0.4",
+        "contentHash": "m2VCpcU9MKD8lLxTn+YaNIRWd+Gz3y/9wIaM+2ifDF24xZ2Kvvjx4CDB2BIgobr1Gj6a/gsdmfz1sQ+kmd7liw==",
         "dependencies": {
           "Microsoft.Extensions.Logging.Abstractions": "10.0.0"
         }
@@ -1073,7 +1073,7 @@
           "Microsoft.Extensions.Logging.Log4Net.AspNetCore": "[10.0.0, )",
           "Microsoft.Identity.Client": "[4.92.0, )",
           "NJsonSchema": "[11.6.2, )",
-          "Npgsql": "[10.0.3, )",
+          "Npgsql": "[10.0.4, )",
           "OpenIddict.EntityFrameworkCore": "[7.9.0, )",
           "Quartz": "[4.7.3, )",
           "Swashbuckle.AspNetCore": "[11.0.1, )",
@@ -1100,7 +1100,7 @@
         "type": "Project",
         "dependencies": {
           "Azure.Identity": "[1.21.0, )",
-          "Dapper": "[2.1.89, )",
+          "Dapper": "[2.1.100, )",
           "EdFi.Ods.AdminApi.Common": "[0.1.0, )",
           "Microsoft.Data.SqlClient": "[7.1.2, )",
           "Microsoft.Identity.Client": "[4.92.0, )"
@@ -1130,7 +1130,7 @@
           "Microsoft.Identity.Client": "[4.92.0, )",
           "NJsonSchema": "[11.6.2, )",
           "Newtonsoft.Json": "[13.0.4, )",
-          "Npgsql": "[10.0.3, )",
+          "Npgsql": "[10.0.4, )",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "[10.0.1, )",
           "OpenIddict.AspNetCore": "[7.9.0, )",
           "OpenIddict.EntityFrameworkCore": "[7.9.0, )",
@@ -1157,7 +1157,7 @@
           "Microsoft.Extensions.Logging.Log4Net.AspNetCore": "[10.0.0, )",
           "Microsoft.Identity.Client": "[4.92.0, )",
           "NJsonSchema": "[11.6.2, )",
-          "Npgsql": "[10.0.3, )",
+          "Npgsql": "[10.0.4, )",
           "OpenIddict.AspNetCore": "[7.9.0, )",
           "OpenIddict.EntityFrameworkCore": "[7.9.0, )",
           "Quartz": "[4.7.3, )",
@@ -1207,9 +1207,9 @@
       },
       "Dapper": {
         "type": "CentralTransitive",
-        "requested": "[2.1.89, )",
-        "resolved": "2.1.89",
-        "contentHash": "1VjFE664wnxvuhlgP8kS4PeFFF4jqD3VkbIHW6Zlc52zuibgcz5ICnIHcQXlTp6pURpPNGLV0ZpNe5x9KePJnA=="
+        "requested": "[2.1.100, )",
+        "resolved": "2.1.100",
+        "contentHash": "zKwgGfxkDIVLGU2WIsl57DwTgj17+fa5v0u2eiVMxU92GXN2fRIn2M8QMGtyGFrPSbVOYKgGFxAxEFL6CB9tTw=="
       },
       "EdFi.Suite3.Admin.DataAccess": {
         "type": "CentralTransitive",
