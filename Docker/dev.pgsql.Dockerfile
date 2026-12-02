@@ -46,7 +46,7 @@ RUN apk upgrade --no-cache && \
         icu=~78.1-r0 \
         krb5-libs=~1 \
         musl=~1.2.6 \
-        openssl=~3.5.9 \
+        openssl=~3.5.10 \
         postgresql16-client=~16 && \
     rm -rf /var/cache/apk/* && \
     addgroup -S edfi && adduser -S edfi -G edfi
