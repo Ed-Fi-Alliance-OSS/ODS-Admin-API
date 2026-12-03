@@ -101,14 +101,13 @@ updates:
         patterns:
           - "*"
 
-# dhi.io requires a login. Both values are Dependabot secrets (Settings, Secrets and variables,
-# Dependabot, or the organization-level Dependabot secrets), a store separate from the Actions
-# secrets and variables: Dependabot cannot read `vars.*`, so DOCKER_SCOUT_USERNAME must also exist
-# there even though the workflows read it as an Actions variable. The token is the read-only one
-# the Scout steps use.
+# dhi.io requires a login. Dependabot reads only its own secret store (Settings, Secrets and
+# variables, Dependabot, or the organization-level Dependabot secrets) and cannot read `vars.*`,
+# so the username is inlined here; it matches the DOCKER_SCOUT_USERNAME org variable the workflows
+# use. The token is the read-only one the Scout steps use, stored as a Dependabot secret.
 registries:
   dhi:
     type: docker-registry
     url: https://dhi.io
-    username: ${{ secrets.DOCKER_SCOUT_USERNAME }}
+    username: edfi
     password: ${{ secrets.DOCKER_SCOUT_TOKEN }}
