@@ -324,6 +324,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs:
+      - pack
       - publish-package
     # Serialize tag preparation and registry writes across both Docker publishing
     # workflows so an older release cannot overwrite moving tags (vX, latest) set
@@ -332,10 +333,6 @@ jobs:
       group: docker-publish
       cancel-in-progress: false
     steps:
-      - name: Wait 20s
-        # Give Azure Artifacts caching a moment to catch up
-        run: sleep 20
-
       - name: Checkout the repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -353,6 +350,13 @@ jobs:
             --ref "$REF" \
             --api-image "$IMAGE_NAME" \
             --db-image "$DATABASE_IMAGE_NAME" >> "$GITHUB_OUTPUT"
+
+      # The Dockerfiles download the package from the feed. See eng/wait-for-package.sh.
+      - name: Wait for package in Azure Artifacts
+        env:
+          VERSION: ${{ steps.prepare-tags.outputs.VERSION }}
+          PACKED: ${{ needs.pack.outputs.admin-api-version }}
+        run: bash eng/wait-for-package.sh --version "$VERSION" --packed-version "$PACKED"
 
       - name: Log in to Docker Hub
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
