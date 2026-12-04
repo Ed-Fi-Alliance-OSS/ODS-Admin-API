@@ -101,12 +101,11 @@ updates:
         patterns:
           - "*"
 
-# dhi.io requires a login. The username comes from the DOCKER_SCOUT_USERNAME org variable the
-# workflows also use; the token is the read-only Scout token, stored as a Dependabot secret
-# (Settings, Secrets and variables, Dependabot), a store separate from the Actions secrets.
+# dhi.io requires a login. The username and the read-only Scout token are stored as Dependabot
+# secrets (Settings, Secrets and variables, Dependabot), a store separate from the Actions secrets.
 registries:
   dhi:
     type: docker-registry
     url: https://dhi.io
-    username: ${{ vars.DOCKER_SCOUT_USERNAME }}
+    username: ${{ secrets.DOCKER_SCOUT_USERNAME }}
     password: ${{ secrets.DOCKER_SCOUT_TOKEN }}
