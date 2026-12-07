@@ -124,6 +124,17 @@ jobs:
           summary: true
           write-comment: false # the image-summary job posts one table for all images
 
+      # Code scanning rejects results with more than 1000 locations; Scout lists one per file of
+      # a vulnerable package, so large OS packages (e.g. postgres) exceed it. Keep the first 1000.
+      - name: Cap SARIF locations per result
+        if: ${{ github.event_name != 'pull_request_target' }}
+        env:
+          SARIF: sarif-${{ matrix.dockerfile.name }}.output.json
+        run: |
+          [ -f "$SARIF" ] || exit 0
+          jq '(.runs[].results[] | select((.locations // []) | length > 1000) | .locations) |= .[:1000]' "$SARIF" > sarif.tmp
+          mv sarif.tmp "$SARIF"
+
       - name: Upload SARIF result
         id: upload-sarif
         if: ${{ github.event_name != 'pull_request_target' }}
