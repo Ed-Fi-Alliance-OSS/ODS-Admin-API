@@ -61,8 +61,8 @@
     <!-- NuGet -->
     <PackageVersion Include="NuGet.Protocol" Version="8.0.0" />
     <!-- OpenIddict -->
-    <PackageVersion Include="OpenIddict.AspNetCore" Version="7.9.0" />
-    <PackageVersion Include="OpenIddict.EntityFrameworkCore" Version="7.9.0" />
+    <PackageVersion Include="OpenIddict.AspNetCore" Version="7.10.0" />
+    <PackageVersion Include="OpenIddict.EntityFrameworkCore" Version="7.10.0" />
     <!-- Swagger -->
     <PackageVersion Include="Swashbuckle.AspNetCore" Version="11.0.1" />
     <PackageVersion Include="Swashbuckle.AspNetCore.Annotations" Version="11.0.1" />
