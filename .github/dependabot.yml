@@ -82,6 +82,15 @@ updates:
     groups:
       base-images:
         group-by: dependency-name
+    # Postgres majors need a data migration and an ODS compatibility check; ods-api-db-admin tags
+    # are tied to an ODS release, and build-number tags such as 6394-6.0.0 parse as a newer major.
+    ignore:
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "dhi.io/postgres"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "edfialliance/ods-api-db-admin"
+        update-types: ["version-update:semver-major"]
     registries:
       - dhi
 
