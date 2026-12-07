@@ -3,7 +3,7 @@
 # The Ed-Fi Alliance licenses this file to you under the Apache License, Version 2.0.
 # See the LICENSE and NOTICES files in the project root for more information.
 
-FROM edfialliance/ods-api-db-admin:7.3.2@sha256:3e248e1a11b352c8ffc00a71cc80e9b9e1dd4a3b3018acabe8e918e56d8a085e AS legacy_assets
+FROM edfialliance/ods-api-db-admin:7.1642-5.0.0@sha256:36f13b20724e61616fbb95876f0bfa329b9757a9b31f195c3c05728f12b38887 AS legacy_assets
 
 FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS prep
 
