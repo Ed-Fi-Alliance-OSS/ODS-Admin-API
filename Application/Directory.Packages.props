@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <!-- Lets the System.Security.Cryptography.Pkcs pin below override the vulnerable transitive version -->
+    <!-- Lets security pins below override vulnerable transitive versions -->
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
     <!-- Suppress package source mapping warnings for Central Package Management -->
     <!-- Also suppress version bound and security warnings that are treated as errors in Docker builds -->
@@ -25,7 +25,7 @@
     <PackageVersion Include="NUnit" Version="5.0.0" />
     <PackageVersion Include="NUnit3TestAdapter" Version="6.3.1" />
     <PackageVersion Include="NUnit.Analyzers" Version="4.15.0" />
-    <PackageVersion Include="Quartz" Version="4.9.0" />
+    <PackageVersion Include="Quartz" Version="4.9.2" />
     <PackageVersion Include="Respawn" Version="7.0.0" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <!-- Ed-Fi -->
@@ -45,8 +45,10 @@
     <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="11.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="10.0.0" />
     <!-- Microsoft Core -->
+    <!-- Patched version for GHSA-jhxf-6qff-p2jg (transitive via Microsoft.IdentityModel.Tokens) -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Data.SqlClient" Version="7.1.2" />
-    <PackageVersion Include="Microsoft.Identity.Client" Version="4.92.0" />
+    <PackageVersion Include="Microsoft.Identity.Client" Version="4.93.0" />
     <PackageVersion Include="Microsoft.SqlServer.SqlManagementObjects" Version="181.46.0" />
     <!-- Code Analysis -->
     <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="3.11.0" />
@@ -61,8 +63,8 @@
     <!-- NuGet -->
     <PackageVersion Include="NuGet.Protocol" Version="8.0.0" />
     <!-- OpenIddict -->
-    <PackageVersion Include="OpenIddict.AspNetCore" Version="7.10.0" />
-    <PackageVersion Include="OpenIddict.EntityFrameworkCore" Version="7.10.0" />
+    <PackageVersion Include="OpenIddict.AspNetCore" Version="7.10.1" />
+    <PackageVersion Include="OpenIddict.EntityFrameworkCore" Version="7.10.1" />
     <!-- Swagger -->
     <PackageVersion Include="Swashbuckle.AspNetCore" Version="11.0.1" />
     <PackageVersion Include="Swashbuckle.AspNetCore.Annotations" Version="11.0.1" />
