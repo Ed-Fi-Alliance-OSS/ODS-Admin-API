@@ -34,18 +34,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # Unsupported V1 database images retain build and lint checks but skip Scout.
         dockerfile:
           [
-            { name: "v2-api-database", path: "Docker/Settings/V2/DB-Admin/pgsql/Dockerfile", type: "published" },
-            { name: "v3-api-database", path: "Docker/Settings/V3/DB-Admin/pgsql/Dockerfile", type: "published" },
-            { name: "v1-api-database", path: "Docker/Settings/V1/DB-Admin/pgsql/Dockerfile", type: "published" },
-            { name: "postgres", path: "Docker/api.pgsql.Dockerfile", type: "published" },
-            { name: "v2-gateway", path: "Docker/Settings/V2/gateway/Dockerfile", type: "local" },
-            { name: "v1-gateway", path: "Docker/Settings/V1/gateway/Dockerfile", type: "local" },
-            { name: "v3-database", path: "Docker/V3/db.pgsql.admin.Dockerfile", type: "local" },
-            { name: "v2-database", path: "Docker/V2/db.pgsql.admin.Dockerfile", type: "local" },
-            { name: "v1-database", path: "Docker/V1/db.pgsql.admin.Dockerfile", type: "local" },
-            { name: "development", path: "Docker/dev.pgsql.Dockerfile", type: "local" },
+            { name: "v2-api-database", path: "Docker/Settings/V2/DB-Admin/pgsql/Dockerfile", type: "published", scout: true },
+            { name: "v3-api-database", path: "Docker/Settings/V3/DB-Admin/pgsql/Dockerfile", type: "published", scout: true },
+            { name: "v1-api-database", path: "Docker/Settings/V1/DB-Admin/pgsql/Dockerfile", type: "published", scout: false },
+            { name: "postgres", path: "Docker/api.pgsql.Dockerfile", type: "published", scout: true },
+            { name: "v2-gateway", path: "Docker/Settings/V2/gateway/Dockerfile", type: "local", scout: true },
+            { name: "v1-gateway", path: "Docker/Settings/V1/gateway/Dockerfile", type: "local", scout: true },
+            { name: "v3-database", path: "Docker/V3/db.pgsql.admin.Dockerfile", type: "local", scout: true },
+            { name: "v2-database", path: "Docker/V2/db.pgsql.admin.Dockerfile", type: "local", scout: true },
+            { name: "v1-database", path: "Docker/V1/db.pgsql.admin.Dockerfile", type: "local", scout: false },
+            { name: "development", path: "Docker/dev.pgsql.Dockerfile", type: "local", scout: true },
           ]
     steps:
       - name: Checkout code
@@ -116,6 +117,7 @@ jobs:
           done
 
       - name: Analyze
+        if: ${{ matrix.dockerfile.scout }}
         uses: docker/scout-action@b265cd48f8a1451d2680815b3e8dc4ed65ee16e7 # v1.30.0
         with:
           command: cves
@@ -127,7 +129,7 @@ jobs:
       # Code scanning rejects results with more than 1000 locations; Scout lists one per file of
       # a vulnerable package, so large OS packages (e.g. postgres) exceed it. Keep the first 1000.
       - name: Cap SARIF locations per result
-        if: ${{ github.event_name != 'pull_request_target' }}
+        if: ${{ matrix.dockerfile.scout && github.event_name != 'pull_request_target' }}
         env:
           SARIF: sarif-${{ matrix.dockerfile.name }}.output.json
         run: |
@@ -137,7 +139,7 @@ jobs:
 
       - name: Upload SARIF result
         id: upload-sarif
-        if: ${{ github.event_name != 'pull_request_target' }}
+        if: ${{ matrix.dockerfile.scout && github.event_name != 'pull_request_target' }}
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: sarif-${{ matrix.dockerfile.name }}.output.json
@@ -146,7 +148,7 @@ jobs:
           category: scout/${{ matrix.dockerfile.name }}
 
       - name: Upload Scout SARIF for the PR summary
-        if: always()
+        if: ${{ always() && matrix.dockerfile.scout }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: scout-${{ matrix.dockerfile.name }}
@@ -178,10 +180,10 @@ jobs:
           path: scout-sarif
           merge-multiple: true
 
-      - name: Read image names from the docker-analysis matrix
+      - name: Read Scout image names from the docker-analysis matrix
         id: matrix
         run: |
-          images=$(yq '.jobs.docker-analysis.strategy.matrix.dockerfile[].name' .github/workflows/on-pullrequest-dockerfile.yml | paste -sd, -)
+          images=$(yq '.jobs.docker-analysis.strategy.matrix.dockerfile[] | select(.scout == true) | .name' .github/workflows/on-pullrequest-dockerfile.yml | paste -sd, -)
           if [ -z "$images" ]; then
             echo "::error::Could not read the image names from the docker-analysis matrix"; exit 1
           fi
