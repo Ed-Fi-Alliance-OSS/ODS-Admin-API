@@ -58,3 +58,4 @@ USER ${POSTGRES_USER}
 EXPOSE 5432
 
 ENTRYPOINT ["/usr/local/bin/adminapi-db-entrypoint.sh"]
+
