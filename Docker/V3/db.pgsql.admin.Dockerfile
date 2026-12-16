@@ -30,7 +30,7 @@ RUN sed -i 's/\r$//' /tmp/entrypoint.sh && \
     sed -i 's/\r$//' /tmp/AdminApiScripts/Security/PgSql/* && \
     chmod -R 777 /tmp/AdminApiScripts/Security/PgSql/*
 
-FROM dhi.io/postgres:16.16-debian13@sha256:ba6a8e52a1f215d810faa229242bf6dca1f15b7d2bfb9faae49fd91b02f34e48 AS base
+FROM dhi.io/postgres:16.16-debian13@sha256:3c70d1ba72d7a1c996575fc12b3415c29b749a95c4f03bff50e33c24cc37560e AS base
 USER root
 
 FROM base AS setup
