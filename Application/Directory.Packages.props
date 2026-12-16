@@ -47,7 +47,7 @@
     <!-- Microsoft Core -->
     <!-- Patched version for GHSA-jhxf-6qff-p2jg (transitive via Microsoft.IdentityModel.Tokens) -->
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
-    <PackageVersion Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <PackageVersion Include="Microsoft.Data.SqlClient" Version="8.0.0" />
     <PackageVersion Include="Microsoft.Identity.Client" Version="4.93.0" />
     <PackageVersion Include="Microsoft.SqlServer.SqlManagementObjects" Version="181.46.0" />
     <!-- Code Analysis -->
