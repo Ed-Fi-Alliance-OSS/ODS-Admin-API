@@ -34,7 +34,7 @@ COPY --from=assets ./Application/EdFi.Ods.AdminApi.V3 EdFi.Ods.AdminApi.V3/
 
 WORKDIR /source/EdFi.Ods.AdminApi
 RUN export ASPNETCORE_ENVIRONMENT=$ASPNETCORE_ENVIRONMENT
-RUN dotnet restore && dotnet build -c Release
+RUN dotnet restore --locked-mode && dotnet build -c Release
 RUN dotnet publish -c Release /p:EnvironmentName=$ASPNETCORE_ENVIRONMENT --no-build -o /app/EdFi.Ods.AdminApi
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-alpine3.24-amd64@sha256:ca5fcc45a7632e09463199812ed63c240148ddd2a2bffacfd5e20252ad0c8f90 AS runtimebase
