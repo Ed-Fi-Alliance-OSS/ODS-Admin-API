@@ -62,48 +62,77 @@ Typical values: 5 days for patch updates, 7 for minor, 14 for major.
 
 ### 4. Auto-regenerate lock files on Dependabot PRs
 
-Dependabot updates `Directory.Packages.props` but does not update
-`packages.lock.json`. Without intervention, every Dependabot PR will fail the
-`--locked-mode` CI check.
+Dependabot bumps `Application/Directory.Packages.props`. It does not update
+`packages.lock.json` for projects affected only _transitively_ through a
+`<ProjectReference>` (dependabot-core
+[#13950](https://github.com/dependabot/dependabot-core/issues/13950)). Without
+help, those projects fail the `--locked-mode` check with `NU1004`.
 
-Fix this with a dedicated GitHub Actions workflow that:
+[`.github/workflows/dependabot-lock-file.yml`](../.github/workflows/dependabot-lock-file.yml)
+covers the gap. On a Dependabot PR that touches
+`Application/Directory.Packages.props` it:
 
-1. Fires on pull requests from `dependabot[bot]` that touch
-   `Directory.Packages.props`.
-2. Checks out the Dependabot branch using a PAT (required because GitHub
-   silently downgrades `GITHUB_TOKEN` to read-only on Dependabot PR workflows,
-   regardless of declared `permissions: contents: write`).
-3. Runs `dotnet restore --force-evaluate` to regenerate the lock files from
-   scratch.
-4. Commits and pushes the updated lock files back to the Dependabot branch.
+1. Checks out the PR branch without keeping credentials in `.git/config`.
+2. Runs `dotnet restore Application/Ed-Fi-ODS-AdminApi.sln --force-evaluate` to
+   regenerate the lock files from scratch.
+3. Commits and pushes the updated lock files to the Dependabot branch, or does
+   nothing when no lock file changed.
+
+The push uses the built-in `GITHUB_TOKEN` (job permission `contents: write`),
+**not** a Personal Access Token. No Dependabot secret needs to be provisioned.
 
 The `--force-evaluate` flag bypasses any cached resolution and re-derives the
-full graph from `Directory.Packages.props` — important in a Central Package
-Management project where that file is the authoritative version source.
+full graph from `Directory.Packages.props`, which is the authoritative version
+source in a Central Package Management project.
 
 ### Expected flow for a Dependabot PR
 
-1. Dependabot opens PR (modifies `Directory.Packages.props`).
-2. The lock-file workflow fires, regenerates lock files, and pushes a follow-up
+1. Dependabot opens the PR (modifies `Directory.Packages.props`).
+2. The first CI run usually fails the locked-mode check with `NU1004`.
+3. The lock-file workflow regenerates the lock files and pushes a follow-up
    commit.
-3. That commit triggers CI again (because lock files are in the `paths` filter).
-4. The `--locked-mode` check passes on the second CI run.
+4. Because that push used `GITHUB_TOKEN`, GitHub creates the new CI runs in an
+   **approval-required** state (`action_required`, no jobs) instead of starting
+   them ([GitHub Docs:
+   GITHUB_TOKEN](https://docs.github.com/en/actions/concepts/security/github_token)).
+   Starting them without approval would need a PAT or GitHub App token, which
+   this repository deliberately avoids.
+5. After a maintainer starts the checks (see below), the `--locked-mode` check
+   passes.
 
-The first CI run on a Dependabot PR will fail the locked-mode check — this is
-expected and resolves automatically. Do not re-request review until the second
-run completes.
+**Treat this as a routine step on Dependabot PRs, not a rare exception.**
+
+### Recovery: getting the checks to run
+
+Use these, most reliable first:
+
+1. **Approve the pending runs.** A maintainer with write access opens the PR's
+   checks and clicks **"Approve workflows to run"**. The held runs then execute
+   against the lock-file commit.
+2. **Push a no-op commit from a maintainer's account** to the PR branch, for
+   example `git commit --allow-empty -m "Run the checks"`. A push not made with
+   `GITHUB_TOKEN` starts CI without the approval step. Use this if no pending
+   run appears.
+
+> [!WARNING]
+> Two actions that look like fixes but do **not** work here:
+>
+> * **`@dependabot recreate`** rebuilds the PR from scratch. The new commit still
+>   lacks the transitive lock updates, the workflow pushes again with
+>   `GITHUB_TOKEN`, and you are back at the approval step.
+> * **"Re-run jobs"** on the failed run re-runs against the original Dependabot
+>   commit, not the lock-file commit, so it fails again.
 
 ## Key implementation notes
 
-* **PAT requirement:** The Dependabot lock-file workflow must use a PAT for
-  checkout, not `GITHUB_TOKEN`. This is a GitHub platform constraint, not a
-  configuration issue.
+* **No PAT:** The Dependabot lock-file workflow pushes with `GITHUB_TOKEN`. The
+  cost is the approval step above; the benefit is no long-lived secret.
 * **`find` over glob:** Shell `**` glob expansion is not enabled by default on
   Ubuntu Actions runners. Use `find . -name "packages.lock.json"` when staging
   or listing lock files in shell scripts.
-* **Idempotent commit step:** Use `git diff --staged --quiet || git commit` so
-  the step exits cleanly when no lock files changed (no-op), while still
-  propagating a real commit failure as an error.
+* **Idempotent commit step:** Check `git diff --staged --quiet` first and skip
+  the commit and push when no lock files changed (no-op), while still
+  propagating a real commit or push failure as an error.
 * **One lock file per project:** NuGet writes `packages.lock.json` next to each
   `.csproj`. Orphaned `.csproj` files not included in the solution will not get
   a lock file — this is expected.
