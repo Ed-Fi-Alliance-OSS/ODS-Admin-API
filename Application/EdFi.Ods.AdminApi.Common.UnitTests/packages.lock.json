@@ -45,9 +45,9 @@
       },
       "NUnit.Analyzers": {
         "type": "Direct",
-        "requested": "[4.15.0, )",
-        "resolved": "4.15.0",
-        "contentHash": "WbZpZI/gmrmTcb8JnP8poJBD4V6hJs2RRIQAmNxQ763t7RktZ/d6xxuU08XAd4K6SpnF0Bm02ADqL2wZ0CNIQA=="
+        "requested": "[4.16.0, )",
+        "resolved": "4.16.0",
+        "contentHash": "W37h4t13kyjHm6xT3+WeH5jA2jnD+HC/pX0z64LrnR6rkxSqK8L/CscS4GGvlM6Mvsq4XWHhYSriY/qLOGFHFQ=="
       },
       "NUnit3TestAdapter": {
         "type": "Direct",
@@ -553,7 +553,7 @@
           "NJsonSchema": "[11.6.2, )",
           "Npgsql": "[10.0.4, )",
           "OpenIddict.EntityFrameworkCore": "[7.10.1, )",
-          "Quartz": "[4.9.2, )",
+          "Quartz": "[4.10.0, )",
           "Swashbuckle.AspNetCore": "[11.0.1, )",
           "Swashbuckle.AspNetCore.Annotations": "[11.0.1, )",
           "System.Security.Cryptography.Pkcs": "[11.0.1, )",
@@ -842,9 +842,9 @@
       },
       "Quartz": {
         "type": "CentralTransitive",
-        "requested": "[4.9.2, )",
-        "resolved": "4.9.2",
-        "contentHash": "Rv0P5tFLHQH1TL6EVrdGUh2gWrv8A1HRPMHJaip9qBypjDqvTm7OfQ622i1FisOber/O9R81sN5dLNyKc4uKJg==",
+        "requested": "[4.10.0, )",
+        "resolved": "4.10.0",
+        "contentHash": "mKpAkGzaC4s5GpzWb4l4byCcM6EL5HATPtiywtkOqXe/s2dpXzeDsXUIcp/ooufIefPeCvHS2q1fpxVNK4n/9w==",
         "dependencies": {
           "Microsoft.Extensions.Configuration.Binder": "10.0.0",
           "Microsoft.Extensions.DependencyInjection": "10.0.0",
