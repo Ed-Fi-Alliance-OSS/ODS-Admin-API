@@ -53,6 +53,8 @@ jobs:
       - name: Dependency Review
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
+          # DEVOPS-167: the action's default, set explicitly so the threshold is visible.
+          fail-on-severity: low
           # Fork heads get a read-only token; the action would only log a warning, so skip the comment there.
           comment-summary-in-pr: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'always' || 'never' }}
           show-patched-versions: true
