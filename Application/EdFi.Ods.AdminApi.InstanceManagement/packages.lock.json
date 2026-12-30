@@ -36,10 +36,11 @@
       },
       "Microsoft.Identity.Client": {
         "type": "Direct",
-        "requested": "[4.93.0, )",
-        "resolved": "4.93.0",
-        "contentHash": "qZ/W3LlpFZS3ld7vHQLKNWOvPvrXbFwSmAKcwS/j5NKpNKzLYMSPuGAxGrhmO07ww0kSJkCYxrEP7dBey/f6eA==",
+        "requested": "[4.94.0, )",
+        "resolved": "4.94.0",
+        "contentHash": "o3+yOmUZ+cIN40eUiOntyJHR0ZWRYCXOfnHJ2pgLKLPpZ97Ih4PcH1KzM8TZpE+Nx+//zQC70zatM3LLNYbrjA==",
         "dependencies": {
+          "Microsoft.Bcl.Cryptography": "10.0.16",
           "Microsoft.IdentityModel.Abstractions": "8.14.0"
         }
       },
@@ -420,11 +421,11 @@
           "Microsoft.EntityFrameworkCore.SqlServer": "[10.0.16, )",
           "Microsoft.Extensions.Caching.Memory": "[11.0.1, )",
           "Microsoft.Extensions.Logging.Log4Net.AspNetCore": "[10.0.0, )",
-          "Microsoft.Identity.Client": "[4.93.0, )",
+          "Microsoft.Identity.Client": "[4.94.0, )",
           "NJsonSchema": "[11.6.2, )",
           "Npgsql": "[10.0.4, )",
           "OpenIddict.EntityFrameworkCore": "[7.10.1, )",
-          "Quartz": "[4.10.0, )",
+          "Quartz": "[4.10.1, )",
           "Swashbuckle.AspNetCore": "[11.0.1, )",
           "Swashbuckle.AspNetCore.Annotations": "[11.0.1, )",
           "System.Security.Cryptography.Pkcs": "[11.0.1, )",
@@ -688,9 +689,9 @@
       },
       "Quartz": {
         "type": "CentralTransitive",
-        "requested": "[4.10.0, )",
-        "resolved": "4.10.0",
-        "contentHash": "mKpAkGzaC4s5GpzWb4l4byCcM6EL5HATPtiywtkOqXe/s2dpXzeDsXUIcp/ooufIefPeCvHS2q1fpxVNK4n/9w==",
+        "requested": "[4.10.1, )",
+        "resolved": "4.10.1",
+        "contentHash": "Je1hwlZESpr6Vw/lnNY9jiwqhkoyAgMxufj3q/pCS9bXMlCD6jZjJG0YmEGMvUngu4m5cHziJufYNgteCXG2yg==",
         "dependencies": {
           "Microsoft.Extensions.Configuration.Binder": "10.0.0",
           "Microsoft.Extensions.DependencyInjection": "10.0.0",
